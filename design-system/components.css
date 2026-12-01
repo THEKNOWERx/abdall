@@ -1,0 +1,296 @@
+/* ==========================================================================
+   CAMPUS ONE — Reusable Kiosk UI Component Styles
+   Requires: tokens.css | Built with CSS Logical Properties for LTR & RTL
+   ========================================================================== */
+
+.c1-kiosk-shell {
+  width: 100%;
+  max-width: var(--c1-canvas-width);
+  min-height: var(--c1-canvas-height);
+  margin-inline: auto;
+  background-color: var(--c1-gray-50);
+  color: var(--c1-slate-900);
+  font-family: var(--c1-font-sans);
+  display: flex;
+  flex-direction: column;
+}
+
+/* 1. Top Navigation Utility Bar */
+.c1-header {
+  height: var(--c1-header-height);
+  padding-inline: var(--c1-space-20);
+  background-color: var(--c1-navy-900);
+  color: var(--c1-white);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--c1-space-6);
+}
+
+.c1-lang-toggle {
+  display: inline-flex;
+  background-color: var(--c1-navy-800);
+  border: 2px solid rgba(255, 255, 255, 0.22);
+  border-radius: var(--c1-radius-pill);
+  padding: var(--c1-space-1);
+  gap: var(--c1-space-1);
+}
+
+.c1-lang-option {
+  min-height: 48px;
+  padding-inline: var(--c1-space-5);
+  border-radius: var(--c1-radius-pill);
+  font-size: var(--c1-text-caption);
+  font-weight: 600;
+  color: var(--c1-white);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.c1-lang-option[aria-pressed="true"] {
+  background-color: var(--c1-white);
+  color: var(--c1-navy-900);
+}
+
+/* 2. Buttons (Touchscreen-First >= 56px / 64px) */
+.c1-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--c1-space-3);
+  min-height: var(--c1-touch-min);
+  padding-inline: var(--c1-space-8);
+  padding-block: var(--c1-space-4);
+  border-radius: var(--c1-radius-md);
+  font-family: var(--c1-font-sans);
+  font-size: var(--c1-text-body);
+  font-weight: 600;
+  line-height: 1.2;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease, transform 100ms ease;
+}
+
+.c1-btn:focus-visible {
+  outline: none;
+  box-shadow: var(--c1-focus-ring);
+}
+
+.c1-btn:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.c1-btn:disabled {
+  background-color: var(--c1-gray-200);
+  color: var(--c1-slate-600);
+  border-color: var(--c1-gray-300);
+  cursor: not-allowed;
+}
+
+.c1-btn--primary {
+  min-height: var(--c1-touch-primary);
+  background-color: var(--c1-blue-600);
+  color: var(--c1-white);
+}
+
+.c1-btn--primary:hover:not(:disabled),
+.c1-btn--primary:active:not(:disabled) {
+  background-color: var(--c1-blue-700);
+}
+
+.c1-btn--secondary {
+  background-color: var(--c1-white);
+  color: var(--c1-navy-900);
+  border-color: var(--c1-gray-200);
+}
+
+.c1-btn--secondary:hover:not(:disabled) {
+  background-color: var(--c1-gray-100);
+  border-color: var(--c1-navy-900);
+}
+
+.c1-btn--danger-outline {
+  background-color: var(--c1-white);
+  color: var(--c1-error-text);
+  border-color: var(--c1-error-border);
+}
+
+.c1-btn--danger-outline:hover:not(:disabled) {
+  background-color: var(--c1-error-surface);
+}
+
+/* Numeric Keypad Key */
+.c1-keypad-key {
+  min-height: 68px;
+  min-width: 88px;
+  border-radius: var(--c1-radius-md);
+  background-color: var(--c1-white);
+  border: 2px solid var(--c1-gray-200);
+  color: var(--c1-navy-900);
+  font-size: var(--c1-text-h2);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.c1-keypad-key:active {
+  background-color: var(--c1-blue-50);
+  border-color: var(--c1-blue-600);
+}
+
+/* 3. Input Fields */
+.c1-input {
+  width: 100%;
+  min-height: 72px;
+  padding-inline: var(--c1-space-6);
+  background-color: var(--c1-white);
+  border: 2px solid var(--c1-gray-200);
+  border-radius: var(--c1-radius-md);
+  color: var(--c1-slate-900);
+  font-size: var(--c1-text-code);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
+}
+
+.c1-input:focus {
+  outline: none;
+  border-color: var(--c1-blue-600);
+  box-shadow: var(--c1-focus-ring);
+}
+
+.c1-input--error {
+  border-color: var(--c1-error-solid);
+  background-color: var(--c1-error-surface);
+}
+
+.c1-input--valid {
+  border-color: var(--c1-success-solid);
+}
+
+/* 4. Cards & Containers */
+.c1-card {
+  background-color: var(--c1-white);
+  border: 1.5px solid var(--c1-gray-200);
+  border-radius: var(--c1-radius-lg);
+  padding: var(--c1-space-8);
+  box-shadow: var(--c1-shadow-card);
+}
+
+.c1-service-card {
+  background-color: var(--c1-white);
+  border: 2px solid var(--c1-gray-200);
+  border-radius: var(--c1-radius-xl);
+  padding: var(--c1-space-8);
+  box-shadow: var(--c1-shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: var(--c1-space-4);
+  text-align: start;
+  cursor: pointer;
+}
+
+.c1-service-card:hover,
+.c1-service-card:focus-visible {
+  border-color: var(--c1-blue-600);
+  box-shadow: var(--c1-shadow-card-hover);
+  outline: none;
+}
+
+.c1-option-tile {
+  min-height: 64px;
+  padding: var(--c1-space-4) var(--c1-space-6);
+  border: 2px solid var(--c1-gray-200);
+  border-radius: var(--c1-radius-md);
+  background-color: var(--c1-white);
+  color: var(--c1-slate-900);
+  font-size: var(--c1-text-body);
+  font-weight: 600;
+  text-align: start;
+  cursor: pointer;
+}
+
+.c1-option-tile[aria-checked="true"],
+.c1-option-tile--selected {
+  background-color: var(--c1-blue-50);
+  border-color: var(--c1-blue-600);
+  color: var(--c1-blue-700);
+}
+
+/* 5. Progress Stepper */
+.c1-stepper {
+  height: var(--c1-stepper-height);
+  padding-inline: var(--c1-space-20);
+  background-color: var(--c1-white);
+  border-bottom: 1px solid var(--c1-gray-200);
+  display: flex;
+  align-items: center;
+  gap: var(--c1-space-6);
+}
+
+.c1-step {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--c1-space-3);
+  font-size: var(--c1-text-body);
+  color: var(--c1-slate-600);
+}
+
+.c1-step--active {
+  color: var(--c1-blue-600);
+  font-weight: 700;
+}
+
+.c1-step--completed {
+  color: var(--c1-success-text);
+  font-weight: 600;
+}
+
+/* 6. Status & Alert Banners */
+.c1-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--c1-space-4);
+  padding: var(--c1-space-5) var(--c1-space-6);
+  border-radius: var(--c1-radius-md);
+  border: 2px solid transparent;
+  font-size: var(--c1-text-body);
+  font-weight: 500;
+}
+
+.c1-alert--success {
+  background-color: var(--c1-success-surface);
+  border-color: var(--c1-success-border);
+  color: var(--c1-success-text);
+}
+
+.c1-alert--warning {
+  background-color: var(--c1-warning-surface);
+  border-color: var(--c1-warning-border);
+  color: var(--c1-warning-text);
+}
+
+.c1-alert--error {
+  background-color: var(--c1-error-surface);
+  border-color: var(--c1-error-border);
+  color: var(--c1-error-text);
+}
+
+/* 7. Bottom Action Dock */
+.c1-dock {
+  margin-top: auto;
+  height: var(--c1-dock-height);
+  padding-inline: var(--c1-space-20);
+  background-color: var(--c1-white);
+  border-top: 1px solid var(--c1-gray-200);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--c1-space-6);
+}
+
+/* RTL Directional Icon Mirroring Utility */
+[dir="rtl"] .c1-icon-directional {
+  transform: scaleX(-1);
+}

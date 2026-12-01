@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CAMPUS ONE — Smart Student Services Kiosk (Prototype I)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="kiosk-viewport">
+    <div id="kiosk-shell" class="c1-kiosk-shell" role="application" aria-label="CAMPUS ONE Smart Student Services Kiosk">
+
+      <!-- =========================================================
+           PERSISTENT TOP UTILITY BAR (Visible on Screens 2–5)
+           ========================================================= -->
+      <header id="top-bar" class="c1-header is-hidden">
+        <div class="c1-header__brand">
+          <div class="c1-logo-mark" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+              <rect x="2" y="2" width="24" height="24" rx="7" fill="#1D4ED8"/>
+              <path d="M9 14.5L12.5 18L19 10.5" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div>
+            <div class="c1-header__title">CAMPUS ONE</div>
+            <div class="c1-header__subtitle" data-i18n="brandSubtitle">Smart Student Services Kiosk</div>
+          </div>
+          <span class="c1-demo-pill" data-i18n="protoBadge">HCI Prototype I · Demo Data</span>
+          <div id="header-user-pill" class="c1-user-pill is-hidden" aria-live="polite">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="2"/>
+              <path d="M4 20c0-3.5 3.6-6 8-6s8 2.5 8 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <span id="header-user-name"></span>
+            <span class="c1-user-pill__sep">·</span>
+            <span id="header-user-id" class="c1-mono" dir="ltr"></span>
+          </div>
+        </div>
+
+        <div class="c1-header__actions">
+          <button type="button" id="btn-sim-timeout" class="c1-header-btn c1-header-btn--subtle" title="Trigger inactivity timeout simulation">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/>
+              <path d="M12 7v5l3 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <span data-i18n="simTimeout">Simulate Timeout</span>
+          </button>
+
+          <div class="c1-lang-toggle" role="group" aria-label="Language Selector">
+            <button type="button" class="c1-lang-option" data-lang-btn="en" aria-pressed="true">English</button>
+            <button type="button" class="c1-lang-option" data-lang-btn="ar" aria-pressed="false">العربية</button>
+          </div>
+
+          <button type="button" id="btn-header-home" class="c1-header-btn">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1v-9.5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            </svg>
+            <span data-i18n="homeBtn">Home</span>
+          </button>
+
+          <button type="button" id="btn-header-exit" class="c1-header-btn c1-header-btn--exit">
+            <svg class="c1-icon-directional" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span data-i18n="endSession">End Session</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- =========================================================
+           3-STEP PROGRESS INDICATOR (Visible on Screens 3–5)
+           ========================================================= -->
+      <nav id="progress-stepper" class="c1-stepper is-hidden" aria-label="Request Progress">
+        <div class="c1-stepper__track">
+          <div class="c1-step" data-step="1">
+            <span class="c1-step__circle" aria-hidden="true">1</span>
+            <span class="c1-step__label" data-i18n="step1">1. Student Verification</span>
+          </div>
+          <div class="c1-stepper__line" data-line="1"></div>
+          <div class="c1-step" data-step="2">
+            <span class="c1-step__circle" aria-hidden="true">2</span>
+            <span class="c1-step__label" data-i18n="step2">2. Request Review</span>
+          </div>
+          <div class="c1-stepper__line" data-line="2"></div>
+          <div class="c1-step" data-step="3">
+            <span class="c1-step__circle" aria-hidden="true">3</span>
+            <span class="c1-step__label" data-i18n="step3">3. Confirmation</span>
+          </div>
+        </div>
+        <div id="stepper-status-text" class="c1-stepper__counter"></div>
+      </nav>
+
+      <!-- =========================================================
+           SCREEN 1: WELCOME
+           ========================================================= -->
+      <main id="screen-1" class="c1-screen c1-screen--welcome is-active" aria-labelledby="welcome-brand-title">
+        <div class="c1-welcome__topbar">
+          <div class="c1-welcome__badge">
+            <span class="c1-dot"></span>
+            <span data-i18n="welcomeReady">Self-Service Kiosk Ready · Prototype I</span>
+          </div>
+          <div class="c1-lang-toggle" role="group" aria-label="Language Selector">
+            <button type="button" class="c1-lang-option" data-lang-btn="en" aria-pressed="true">English</button>
+            <button type="button" class="c1-lang-option" data-lang-btn="ar" aria-pressed="false">العربية</button>
+          </div>
+        </div>
+
+        <div class="c1-welcome__center">
+          <div class="c1-welcome__hero-card">
+            <div class="c1-welcome__emblem" aria-hidden="true">
+              <svg width="72" height="72" viewBox="0 0 72 72" fill="none">
+                <rect width="72" height="72" rx="20" fill="#0B1F3A"/>
+                <rect x="12" y="12" width="48" height="48" rx="14" fill="#1D4ED8"/>
+                <path d="M24 37L32 45L48 27" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <p class="c1-welcome__kicker" data-i18n="brandSubtitle">Smart Student Services Kiosk</p>
+            <h1 id="welcome-brand-title" class="c1-welcome__title">CAMPUS ONE</h1>
+            <p class="c1-welcome__tagline" data-i18n="brandTagline">One Place. All Your University Services.</p>
+            <p class="c1-welcome__desc" data-i18n="welcomeMessage">
+              Welcome! Request official enrollment certificates, review tuition fee summaries, and track your submitted university requests in under two minutes.
+            </p>
+
+            <div class="c1-welcome__chips" aria-label="Available Kiosk Services">
+              <span class="c1-preview-chip" data-i18n="svc1Title">Student Enrollment Certificate</span>
+              <span class="c1-preview-chip" data-i18n="svc2Title">Tuition Fees Information</span>
+              <span class="c1-preview-chip" data-i18n="svc3Title">Request Tracking</span>
+            </div>
+
+            <button type="button" id="btn-start" class="c1-btn c1-btn--primary c1-btn--xl">
+              <span data-i18n="startBtn">Start</span>
+              <svg class="c1-icon-directional" width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <footer class="c1-welcome__footer">
+          <span data-i18n="welcomePrivacyNote">No personal data is displayed on this screen. Sessions reset automatically after inactivity.</span>
+        </footer>
+      </main>
+
+      <!-- =========================================================
+           SCREEN 2: SERVICES MENU
+           ========================================================= -->
+      <section id="screen-2" class="c1-screen c1-screen--content is-hidden" aria-labelledby="services-heading">
+        <div class="c1-section-header">
+          <h1 id="services-heading" class="c1-h1" data-i18n="servicesHeading">Select a Student Service</h1>
+          <p class="c1-lead" data-i18n="servicesSubheading">Choose the service you need today. Routine tasks require no waiting in line.</p>
+        </div>
+
+        <div class="c1-services-grid">
+          <!-- Primary Service Card -->
+          <button type="button" id="svc-certificate" class="c1-service-card c1-service-card--featured">
+            <div class="c1-service-card__top">
+              <div class="c1-service-icon" aria-hidden="true">
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="none">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                  <path d="M14 2v6h6M8 13h8M8 17h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <span class="c1-badge c1-badge--blue" data-i18n="primaryFlowBadge">Primary Flow</span>
+            </div>
+            <h2 class="c1-service-card__title" data-i18n="svc1Title">Student Enrollment Certificate</h2>
+            <p class="c1-service-card__desc" data-i18n="svc1Desc">Request an official enrollment verification certificate for sponsors, banks, or embassies.</p>
+            <div class="c1-service-card__cta">
+              <span data-i18n="selectService">Select Service</span>
+              <svg class="c1-icon-directional" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </button>
+
+          <!-- Tuition Fees Card -->
+          <button type="button" id="svc-tuition" class="c1-service-card">
+            <div class="c1-service-card__top">
+              <div class="c1-service-icon" aria-hidden="true">
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="none">
+                  <rect x="2" y="5" width="20" height="14" rx="3" stroke="currentColor" stroke-width="2"/>
+                  <path d="M2 10h20M6 15h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <span class="c1-badge c1-badge--neutral" data-i18n="previewBadge">Demo Preview</span>
+            </div>
+            <h2 class="c1-service-card__title" data-i18n="svc2Title">Tuition Fees Information</h2>
+            <p class="c1-service-card__desc" data-i18n="svc2Desc">View current balance due, payment deadlines, itemized fee breakdown, and payment channels.</p>
+            <div class="c1-service-card__cta">
+              <span data-i18n="viewPreview">View Scope Preview</span>
+              <svg class="c1-icon-directional" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </button>
+
+          <!-- Request Tracking Card -->
+          <button type="button" id="svc-tracking" class="c1-service-card">
+            <div class="c1-service-card__top">
+              <div class="c1-service-icon" aria-hidden="true">
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="none">
+                  <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/>
+                  <path d="M20 20l-3.5-3.5M11 8v3l2 1.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <span class="c1-badge c1-badge--neutral" data-i18n="previewBadge">Demo Preview</span>
+            </div>
+            <h2 class="c1-service-card__title" data-i18n="svc3Title">Request Tracking</h2>
+            <p class="c1-service-card__desc" data-i18n="svc3Desc">Check real-time review milestones and pickup readiness for your submitted requests.</p>
+            <div class="c1-service-card__cta">
+              <span data-i18n="viewPreview">View Scope Preview</span>
+              <svg class="c1-icon-directional" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </button>
+        </div>
+
+        <div class="c1-dock">
+          <button type="button" id="btn-s2-back" class="c1-btn c1-btn--secondary">
+            <svg class="c1-icon-directional" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M19 12H5M11 19l-7-7 7-7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span data-i18n="backToWelcome">Back to Welcome</span>
+          </button>
+          <span class="c1-dock__hint" data-i18n="servicesDockHint">Tip: Select "Student Enrollment Certificate" to begin the full guided flow.</span>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SCREEN 3: STUDENT VERIFICATION
+           ========================================================= -->
+      <section id="screen-3" class="c1-screen c1-screen--flow is-hidden" aria-labelledby="verify-heading">
+        <div class="c1-flow-body c1-grid-2col">
+          <!-- Left: Instructions, Input & Validation -->
+          <div class="c1-card c1-verify-panel">
+            <div>
+              <span class="c1-badge c1-badge--blue" data-i18n="verifyServiceTag">Enrollment Certificate Request</span>
+              <h1 id="verify-heading" class="c1-h1 c1-mt-3" data-i18n="verifyHeading">Verify Your Student ID</h1>
+              <p class="c1-body-text c1-mt-2" data-i18n="verifyInstructions">
+                Enter your university Student ID using the on-screen keypad (or your keyboard) to load your enrollment record.
+              </p>
+            </div>
+
+            <div class="c1-input-row-2">
+              <div class="c1-input-group">
+                <label for="student-name-input" class="c1-field-label" data-i18n="studentNameLabel">Student Name</label>
+                <div id="student-name-wrap" class="c1-text-wrap">
+                  <input
+                    id="student-name-input"
+                    class="c1-text-input"
+                    type="text"
+                    maxlength="60"
+                    autocomplete="off"
+                    placeholder="Enter your full name"
+                    aria-describedby="id-validation-box"
+                  />
+                  <button type="button" id="btn-clear-name" class="c1-input-icon-btn" aria-label="Clear Student Name" title="Clear">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <div class="c1-input-group">
+                <label for="student-program-select" class="c1-field-label" data-i18n="studentProgramLabel">Academic Major</label>
+                <div id="student-program-wrap" class="c1-select-wrap">
+                  <select id="student-program-select" class="c1-select" aria-describedby="id-validation-box"></select>
+                  <svg class="c1-select-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+
+            <div class="c1-input-group">
+              <label for="student-id-input" class="c1-field-label" data-i18n="studentIdLabel">Student ID Number</label>
+              <div id="student-id-wrap" class="c1-input-wrap">
+                <input
+                  id="student-id-input"
+                  class="c1-input"
+                  type="text"
+                  inputmode="numeric"
+                  maxlength="9"
+                  autocomplete="off"
+                  dir="ltr"
+                  placeholder="_________"
+                  aria-describedby="id-validation-box"
+                />
+                <button type="button" id="btn-toggle-mask" class="c1-input-icon-btn" aria-label="Mask or reveal Student ID" title="Mask/Reveal ID">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z" stroke="currentColor" stroke-width="2"/>
+                    <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/>
+                  </svg>
+                </button>
+                <button type="button" id="btn-clear-input" class="c1-input-icon-btn" aria-label="Clear Student ID" title="Clear">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                  </svg>
+                </button>
+              </div>
+              <div id="masked-id-preview" class="c1-masked-note is-hidden"></div>
+            </div>
+
+            <!-- Reserved Validation Feedback Slot -->
+            <div id="id-validation-box" class="c1-validation-slot" aria-live="polite"></div>
+
+            <!-- Demonstration Student Records Box -->
+            <div class="c1-demo-box">
+              <div class="c1-demo-box__head">
+                <strong data-i18n="demoDataTitle">Demonstration Student Records (Prototype Only)</strong>
+                <span class="c1-demo-box__sub" data-i18n="demoDataSub">Enter any Student ID or tap a sample ID below to test verification:</span>
+              </div>
+              <div class="c1-demo-chips">
+                <button type="button" class="c1-demo-chip" data-demo-id="202401581">
+                  <span class="c1-mono">202401581</span>
+                  <span data-i18n="demoStudent1Short">Layla Mansour (B.Sc. CIS)</span>
+                </button>
+                <button type="button" class="c1-demo-chip" data-demo-id="202304192">
+                  <span class="c1-mono">202304192</span>
+                  <span data-i18n="demoStudent2Short">Omar Al-Khatib (M.Sc. Eng.)</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Touchscreen Numeric Keypad -->
+          <div class="c1-card c1-keypad-panel">
+            <div class="c1-keypad-header">
+              <h2 class="c1-h3" data-i18n="keypadTitle">Touchscreen Keypad</h2>
+              <span class="c1-caption" data-i18n="keypadHint">Large touch targets for quick entry</span>
+            </div>
+            <div class="c1-keypad-grid" role="group" aria-label="Numeric Keypad">
+              <button type="button" class="c1-keypad-key" data-key="1">1</button>
+              <button type="button" class="c1-keypad-key" data-key="2">2</button>
+              <button type="button" class="c1-keypad-key" data-key="3">3</button>
+              <button type="button" class="c1-keypad-key" data-key="4">4</button>
+              <button type="button" class="c1-keypad-key" data-key="5">5</button>
+              <button type="button" class="c1-keypad-key" data-key="6">6</button>
+              <button type="button" class="c1-keypad-key" data-key="7">7</button>
+              <button type="button" class="c1-keypad-key" data-key="8">8</button>
+              <button type="button" class="c1-keypad-key" data-key="9">9</button>
+              <button type="button" class="c1-keypad-key c1-keypad-key--action" data-key="clear" data-i18n="keyClear">Clear</button>
+              <button type="button" class="c1-keypad-key" data-key="0">0</button>
+              <button type="button" class="c1-keypad-key c1-keypad-key--action" data-key="backspace" aria-label="Backspace">
+                <svg class="c1-icon-directional" width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                  <path d="M18 9l-6 6M12 9l6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="c1-dock">
+          <div class="c1-dock__left">
+            <button type="button" id="btn-s3-back" class="c1-btn c1-btn--secondary">
+              <svg class="c1-icon-directional" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M19 12H5M11 19l-7-7 7-7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span data-i18n="backBtn">Back</span>
+            </button>
+            <button type="button" id="btn-s3-cancel" class="c1-btn c1-btn--danger-outline" data-i18n="cancelBtn">Cancel</button>
+          </div>
+
+          <button type="button" id="btn-s3-continue" class="c1-btn c1-btn--primary">
+            <span data-i18n="continueBtn">Continue</span>
+            <svg class="c1-icon-directional" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SCREEN 4: REQUEST REVIEW
+           ========================================================= -->
+      <section id="screen-4" class="c1-screen c1-screen--flow is-hidden" aria-labelledby="review-heading">
+        <div class="c1-flow-body c1-grid-review">
+          <!-- Left Column: Sample Student Information Summary -->
+          <div class="c1-card c1-review-student">
+            <div class="c1-card-head">
+              <span class="c1-badge c1-badge--blue" data-i18n="sampleDataBadge">Sample Demonstration Data</span>
+              <h2 class="c1-h2 c1-mt-2" data-i18n="studentSummaryTitle">Student Information</h2>
+              <p class="c1-caption" data-i18n="studentSummaryNote">Pre-filled automatically to avoid manual typing.</p>
+            </div>
+
+            <dl class="c1-kv-list">
+              <div class="c1-kv-row">
+                <dt data-i18n="lblFullName">Full Name</dt>
+                <dd id="rev-student-name">—</dd>
+              </div>
+              <div class="c1-kv-row">
+                <dt data-i18n="lblStudentId">Student ID</dt>
+                <dd id="rev-student-id" class="c1-mono" dir="ltr">—</dd>
+              </div>
+              <div class="c1-kv-row">
+                <dt data-i18n="lblProgram">Academic Program</dt>
+                <dd id="rev-student-program">—</dd>
+              </div>
+              <div class="c1-kv-row">
+                <dt data-i18n="lblTerm">Semester</dt>
+                <dd id="rev-student-term">—</dd>
+              </div>
+              <div class="c1-kv-row">
+                <dt data-i18n="lblStatus">Enrollment Status</dt>
+                <dd><span id="rev-student-status" class="c1-status-pill">Active — Enrolled</span></dd>
+              </div>
+            </dl>
+
+            <button type="button" id="btn-change-id" class="c1-btn c1-btn--secondary c1-btn--sm c1-mt-auto" data-i18n="changeStudentId">
+              Change Student ID
+            </button>
+          </div>
+
+          <!-- Right Column: Certificate Type & Request Details (Review + Edit Mode) -->
+          <div class="c1-card c1-review-details">
+            <div class="c1-card-head c1-card-head--split">
+              <div>
+                <h1 id="review-heading" class="c1-h1" data-i18n="reviewHeading">Review Request Details</h1>
+                <p class="c1-body-text" data-i18n="reviewSubheading">Verify your certificate options below or tap Edit to modify before confirming.</p>
+              </div>
+              <button type="button" id="btn-s4-edit" class="c1-btn c1-btn--secondary">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span id="btn-s4-edit-label" data-i18n="editBtn">Edit Details</span>
+              </button>
+            </div>
+
+            <div id="s4-validation-box" class="c1-validation-slot" aria-live="polite"></div>
+
+            <!-- Read-Only Review Summary View -->
+            <div id="s4-summary-view" class="c1-review-summary-box">
+              <div class="c1-summary-grid">
+                <div class="c1-summary-item">
+                  <span class="c1-summary-item__label" data-i18n="lblCertType">Certificate Type</span>
+                  <strong id="sum-cert-type" class="c1-summary-item__val">—</strong>
+                </div>
+                <div class="c1-summary-item">
+                  <span class="c1-summary-item__label" data-i18n="lblPurpose">Purpose</span>
+                  <strong id="sum-purpose" class="c1-summary-item__val">—</strong>
+                </div>
+                <div class="c1-summary-item">
+                  <span class="c1-summary-item__label" data-i18n="lblDocLang">Certificate Language</span>
+                  <strong id="sum-doc-lang" class="c1-summary-item__val">—</strong>
+                </div>
+                <div class="c1-summary-item">
+                  <span class="c1-summary-item__label" data-i18n="lblDelivery">Delivery Method</span>
+                  <strong id="sum-delivery" class="c1-summary-item__val">—</strong>
+                </div>
+              </div>
+              <div class="c1-alert c1-alert--info c1-mt-4">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                  <path d="M12 16v-4M12 8h.01" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                </svg>
+                <span data-i18n="reviewSafeguardNote">Please verify all details carefully. No document will be generated until you tap Confirm Request.</span>
+              </div>
+            </div>
+
+            <!-- Editable Options View (Toggled via Edit Details) -->
+            <div id="s4-edit-view" class="c1-edit-options is-hidden">
+              <div class="c1-option-group">
+                <div class="c1-option-group__head">
+                  <span class="c1-field-label" data-i18n="lblPurpose">Purpose</span>
+                  <button type="button" id="btn-clear-purpose" class="c1-text-link" data-i18n="clearSelection">Clear</button>
+                </div>
+                <div class="c1-tile-row" id="group-purpose">
+                  <button type="button" class="c1-option-tile" data-field="purpose" data-val="general" data-i18n="optPurposeGeneral">General Verification</button>
+                  <button type="button" class="c1-option-tile" data-field="purpose" data-val="scholarship" data-i18n="optPurposeScholarship">Scholarship / Sponsor</button>
+                  <button type="button" class="c1-option-tile" data-field="purpose" data-val="bank" data-i18n="optPurposeBank">Bank / Embassy</button>
+                </div>
+              </div>
+
+              <div class="c1-option-group">
+                <div class="c1-option-group__head">
+                  <span class="c1-field-label" data-i18n="lblDocLang">Certificate Language</span>
+                </div>
+                <div class="c1-tile-row" id="group-doclang">
+                  <button type="button" class="c1-option-tile" data-field="docLang" data-val="en" data-i18n="optLangEn">English</button>
+                  <button type="button" class="c1-option-tile" data-field="docLang" data-val="ar" data-i18n="optLangAr">Arabic</button>
+                  <button type="button" class="c1-option-tile" data-field="docLang" data-val="bi" data-i18n="optLangBi">Bilingual (EN / AR)</button>
+                </div>
+              </div>
+
+              <div class="c1-option-group">
+                <div class="c1-option-group__head">
+                  <span class="c1-field-label" data-i18n="lblDelivery">Delivery Method</span>
+                </div>
+                <div class="c1-tile-row" id="group-delivery">
+                  <button type="button" class="c1-option-tile" data-field="delivery" data-val="print" data-i18n="optDelPrint">Print at Kiosk (Demo)</button>
+                  <button type="button" class="c1-option-tile" data-field="delivery" data-val="desk" data-i18n="optDelDesk">Registrar Desk Pickup</button>
+                  <button type="button" class="c1-option-tile" data-field="delivery" data-val="email" data-i18n="optDelEmail">University Email PDF</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="c1-dock">
+          <div class="c1-dock__left">
+            <button type="button" id="btn-s4-back" class="c1-btn c1-btn--secondary">
+              <svg class="c1-icon-directional" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M19 12H5M11 19l-7-7 7-7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span data-i18n="backBtn">Back</span>
+            </button>
+            <button type="button" id="btn-s4-cancel" class="c1-btn c1-btn--danger-outline" data-i18n="cancelBtn">Cancel</button>
+          </div>
+
+          <button type="button" id="btn-s4-confirm" class="c1-btn c1-btn--primary">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span data-i18n="confirmBtn">Confirm Request</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SCREEN 5: SUCCESS
+           ========================================================= -->
+      <section id="screen-5" class="c1-screen c1-screen--flow is-hidden" aria-labelledby="success-heading">
+        <div class="c1-flow-body c1-success-wrap">
+          <div class="c1-card c1-success-card">
+            <div class="c1-success-banner">
+              <div class="c1-success-icon" aria-hidden="true">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none">
+                  <path d="M20 6L9 17l-5-5" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <div>
+                <h1 id="success-heading" class="c1-h1" data-i18n="successHeading">Request Submitted Successfully</h1>
+                <p class="c1-body-text" data-i18n="successSubtitle">Your Student Enrollment Certificate request has been recorded for demonstration.</p>
+              </div>
+            </div>
+
+            <div class="c1-ref-box">
+              <span class="c1-ref-box__label" data-i18n="refLabel">Demonstration Reference Number</span>
+              <strong id="suc-ref-number" class="c1-ref-box__code c1-mono" dir="ltr">DEMO-C1-2026-0000</strong>
+              <span class="c1-ref-box__note" data-i18n="refNote">Save this demonstration code for Request Tracking or counter pickup reference.</span>
+            </div>
+
+            <div class="c1-success-summary">
+              <h2 class="c1-h3 c1-mb-3" data-i18n="summaryTitle">Request Summary</h2>
+              <dl class="c1-kv-grid">
+                <div class="c1-kv-row"><dt data-i18n="lblFullName">Full Name</dt><dd id="suc-name">—</dd></div>
+                <div class="c1-kv-row"><dt data-i18n="lblStudentId">Student ID</dt><dd id="suc-id" class="c1-mono" dir="ltr">—</dd></div>
+                <div class="c1-kv-row"><dt data-i18n="lblProgram">Academic Program</dt><dd id="suc-program">—</dd></div>
+                <div class="c1-kv-row"><dt data-i18n="lblCertType">Certificate Type</dt><dd id="suc-cert">—</dd></div>
+                <div class="c1-kv-row"><dt data-i18n="lblPurpose">Purpose</dt><dd id="suc-purpose">—</dd></div>
+                <div class="c1-kv-row"><dt data-i18n="lblDocLang">Certificate Language</dt><dd id="suc-lang">—</dd></div>
+                <div class="c1-kv-row"><dt data-i18n="lblDelivery">Delivery Method</dt><dd id="suc-delivery">—</dd></div>
+                <div class="c1-kv-row"><dt data-i18n="lblNextStep">Estimated Next Step</dt><dd id="suc-next">—</dd></div>
+                <div class="c1-kv-row"><dt data-i18n="lblTimestamp">Demo Timestamp</dt><dd id="suc-time" dir="ltr">—</dd></div>
+              </dl>
+            </div>
+          </div>
+        </div>
+
+        <div class="c1-dock">
+          <button type="button" id="btn-s5-end" class="c1-btn c1-btn--secondary" data-i18n="endSessionClear">
+            End Session &amp; Clear Screen
+          </button>
+          <button type="button" id="btn-s5-home" class="c1-btn c1-btn--primary">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1v-9.5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            </svg>
+            <span data-i18n="returnHome">Return to Home</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           MODAL OVERLAYS (Cancel Safeguard, Scope Preview, Timeout)
+           ========================================================= -->
+      <div id="modal-backdrop" class="c1-modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="c1-modal">
+          <div id="modal-icon" class="c1-modal__icon"></div>
+          <h2 id="modal-title" class="c1-h2">Modal Title</h2>
+          <div id="modal-body" class="c1-modal__body"></div>
+          <div id="modal-actions" class="c1-modal__actions"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

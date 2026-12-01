@@ -1,0 +1,97 @@
+/* ==========================================================================
+   CAMPUS ONE — Design System Tokens (1920x1080 Kiosk Reference)
+   Supports English (LTR) and Arabic (RTL) via CSS Logical Properties
+   ========================================================================== */
+
+:root {
+  /* Brand & Accent Colors */
+  --c1-navy-950: #071529;
+  --c1-navy-900: #0B1F3A;
+  --c1-navy-800: #132E54;
+  --c1-blue-700: #1E40AF;
+  --c1-blue-600: #1D4ED8;
+  --c1-blue-100: #DBEAFE;
+  --c1-blue-50: #EFF6FF;
+
+  /* Neutrals */
+  --c1-white: #FFFFFF;
+  --c1-gray-50: #F4F6F9;
+  --c1-gray-100: #E9EEF5;
+  --c1-gray-200: #D0D8E4;
+  --c1-gray-300: #94A3B8;
+  --c1-slate-600: #475569;
+  --c1-slate-900: #0F172A;
+
+  /* Semantic Colors */
+  --c1-success-text: #166534;
+  --c1-success-solid: #15803D;
+  --c1-success-border: #86EFAC;
+  --c1-success-surface: #ECFDF5;
+
+  --c1-warning-text: #92400E;
+  --c1-warning-solid: #B45309;
+  --c1-warning-border: #FCD34D;
+  --c1-warning-surface: #FFFBEB;
+
+  --c1-error-text: #991B1B;
+  --c1-error-solid: #B91C1C;
+  --c1-error-border: #FCA5A5;
+  --c1-error-surface: #FEF2F2;
+
+  /* Typography */
+  --c1-font-latin: 'Plus Jakarta Sans', 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --c1-font-arabic: 'IBM Plex Sans Arabic', 'Noto Sans Arabic', 'Segoe UI', Tahoma, sans-serif;
+  --c1-font-mono: 'JetBrains Mono', 'Cascadia Mono', 'Consolas', monospace;
+  --c1-font-sans: var(--c1-font-latin);
+
+  --c1-text-display: 3rem;      /* 48px */
+  --c1-text-h1: 2.25rem;        /* 36px */
+  --c1-text-h2: 1.75rem;        /* 28px */
+  --c1-text-h3: 1.375rem;       /* 22px */
+  --c1-text-body-lg: 1.25rem;   /* 20px */
+  --c1-text-body: 1.125rem;     /* 18px */
+  --c1-text-caption: 1rem;      /* 16px */
+  --c1-text-code: 2rem;         /* 32px */
+
+  /* Spacing Scale (8px baseline) */
+  --c1-space-1: 4px;
+  --c1-space-2: 8px;
+  --c1-space-3: 12px;
+  --c1-space-4: 16px;
+  --c1-space-5: 20px;
+  --c1-space-6: 24px;
+  --c1-space-8: 32px;
+  --c1-space-10: 40px;
+  --c1-space-12: 48px;
+  --c1-space-16: 64px;
+  --c1-space-20: 80px;
+
+  /* Radii */
+  --c1-radius-sm: 8px;
+  --c1-radius-md: 12px;
+  --c1-radius-lg: 16px;
+  --c1-radius-xl: 24px;
+  --c1-radius-pill: 9999px;
+
+  /* Shadows */
+  --c1-shadow-card: 0 4px 16px rgba(11, 31, 58, 0.06);
+  --c1-shadow-card-hover: 0 8px 24px rgba(11, 31, 58, 0.10);
+  --c1-shadow-modal: 0 20px 48px rgba(7, 21, 41, 0.24);
+
+  /* Kiosk Layout & Touch Constants */
+  --c1-canvas-width: 1920px;
+  --c1-canvas-height: 1080px;
+  --c1-header-height: 96px;
+  --c1-stepper-height: 84px;
+  --c1-dock-height: 108px;
+  --c1-touch-min: 56px;
+  --c1-touch-primary: 64px;
+  --c1-touch-gap: 16px;
+  --c1-focus-ring: 0 0 0 4px var(--c1-blue-100);
+}
+
+/* Arabic RTL Language Mode */
+[dir="rtl"],
+:root[lang="ar"] {
+  --c1-font-sans: var(--c1-font-arabic);
+}

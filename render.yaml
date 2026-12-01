@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: campus-one-kiosk
+    runtime: static
+    buildCommand: ""
+    staticPublishPath: prototype/prototype-1
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
